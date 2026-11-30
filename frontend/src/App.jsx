@@ -6,7 +6,7 @@ function App() {
       {/* Navbar */}
       <nav className="navbar">
         <div className="logo">
-          <span className="logo-icon">🤝</span>
+          <span className="logo-icon">🌱</span>
           <span>SahayakAI</span>
         </div>
 
@@ -113,7 +113,7 @@ function App() {
             </div>
 
             <div className="feature-card">
-              <div className="feature-icon">🌐</div>
+              <div className="feature-icon">🌍</div>
               <h3>Accessible</h3>
               <p>
                 A digital assistant designed to be useful and accessible to
@@ -169,7 +169,7 @@ function App() {
       {/* Footer */}
       <footer className="footer">
         <div className="logo">
-          <span className="logo-icon">🤝</span>
+          <span className="logo-icon">🌱</span>
           <span>SahayakAI</span>
         </div>
 
