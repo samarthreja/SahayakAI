@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from pydantic import BaseModel
+from typing import Optional
+
 app = FastAPI(
     title="SahayakAI",
     description="AI-Powered Cooperative Workforce & Services Platform",
@@ -120,3 +123,69 @@ def get_workers():
     ]
 
     return workers
+    
+
+class BookingRequest(BaseModel):
+    customer_name: str
+    phone: str
+    service: str
+    address: str
+    scheduled_at: str
+    description: Optional[str] = None
+
+    
+bookings = []
+@app.post("/bookings")
+def create_booking(booking: BookingRequest):
+
+    new_booking = {
+        "booking_id": len(bookings) + 1,
+        "customer_name": booking.customer_name,
+        "phone": booking.phone,
+        "service": booking.service,
+        "address": booking.address,
+        "scheduled_at": booking.scheduled_at,
+        "description": booking.description,
+        "status": "pending"
+    }
+
+    bookings.append(new_booking)
+
+    return {
+        "message": "Booking created successfully",
+        "booking": new_booking
+    }
+
+@app.get("/bookings")
+def get_bookings():
+    return bookings
+
+
+class BookingStatusUpdate(BaseModel):
+    status: str 
+
+
+@app.patch("/bookings/{booking_id}")
+def update_booking_status(
+    booking_id: int,
+    update: BookingStatusUpdate
+):
+    allowed_statuses = ["pending", "accepted", "rejected", "completed", "cancelled"]
+
+    if update.status not in allowed_statuses:
+        return {
+            "error": "Invalid booking status"
+        }
+
+    for booking in bookings:
+        if booking["booking_id"] == booking_id:
+            booking["status"] = update.status
+
+            return {
+                "message": "Booking status updated successfully",
+                "booking": booking
+            }
+
+    return {
+        "error": "Booking not found"
+    }      
